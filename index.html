@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amateru | GitHub User Page</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6efe4;
+        --bg-2: #e9d2b4;
+        --ink: #2b2521;
+        --accent: #c4622a;
+        --accent-2: #8f3f29;
+        --accent-3: #1b6f6a;
+        --card: #fff6e9;
+        --card-2: #fffdf7;
+        --muted: rgba(43, 37, 33, 0.65);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Fraunces", "Garamond", "Georgia", serif;
+        color: var(--ink);
+        background: radial-gradient(1200px 800px at 15% 10%, #fff6d8 0%, transparent 60%),
+          radial-gradient(900px 700px at 85% 15%, #ffd7b5 0%, transparent 55%),
+          linear-gradient(165deg, var(--bg), var(--bg-2));
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: repeating-linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.25) 0,
+          rgba(255, 255, 255, 0.25) 1px,
+          transparent 1px,
+          transparent 24px
+        );
+        pointer-events: none;
+        opacity: 0.45;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 3.5rem 1.5rem 5rem;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+        margin-bottom: 4rem;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .brand span {
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        color: var(--muted);
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 5vw, 4.2rem);
+        letter-spacing: 0.02em;
+      }
+
+      nav {
+        display: flex;
+        gap: 1.2rem;
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      nav a {
+        text-decoration: none;
+        padding-bottom: 0.2rem;
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.2s ease;
+      }
+
+      nav a:hover {
+        border-color: var(--accent);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        gap: 2.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .hero-card {
+        background: var(--card);
+        border-radius: 28px;
+        padding: 3rem;
+        border: 1px solid rgba(43, 37, 33, 0.15);
+        box-shadow: 0 20px 60px rgba(35, 26, 20, 0.15);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: -60% 45% auto -35%;
+        height: 90%;
+        background: linear-gradient(120deg, rgba(196, 98, 42, 0.25), transparent);
+        transform: rotate(-6deg);
+      }
+
+      .hero h2 {
+        margin: 0 0 1.2rem;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+      }
+
+      .hero p {
+        margin: 0 0 1.5rem;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .hero strong {
+        color: var(--accent-2);
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        background: rgba(196, 98, 42, 0.1);
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+
+      .hero-aside {
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .panel {
+        background: var(--card-2);
+        border-radius: 22px;
+        padding: 1.7rem;
+        border: 1px solid rgba(43, 37, 33, 0.12);
+        box-shadow: 0 16px 35px rgba(35, 26, 20, 0.08);
+      }
+
+      .panel h3 {
+        margin: 0 0 0.9rem;
+        font-size: 1.2rem;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 0.85rem;
+      }
+
+      .tag {
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(27, 111, 106, 0.12);
+        color: var(--accent-3);
+      }
+
+      .sections {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1.6rem;
+        margin-top: 2rem;
+      }
+
+      .section-card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 1.8rem;
+        border: 1px solid rgba(43, 37, 33, 0.12);
+        box-shadow: 0 14px 30px rgba(35, 26, 20, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .section-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 45px rgba(35, 26, 20, 0.15);
+      }
+
+      .section-card h4 {
+        margin: 0 0 0.9rem;
+        font-size: 1.1rem;
+      }
+
+      .section-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .link-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 0.95rem;
+      }
+
+      .link-list a {
+        text-decoration: none;
+        display: inline-flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.55rem 0.8rem;
+        border-radius: 12px;
+        background: rgba(196, 98, 42, 0.08);
+      }
+
+      .footer {
+        margin-top: 3.5rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-family: "IBM Plex Mono", "Courier New", monospace;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(16px);
+        animation: fadeUp 0.7s ease forwards;
+      }
+
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+
+      .delay-2 {
+        animation-delay: 0.2s;
+      }
+
+      .delay-3 {
+        animation-delay: 0.3s;
+      }
+
+      .delay-4 {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 600px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        nav {
+          flex-wrap: wrap;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-card {
+          padding: 2.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand fade-up">
+          <span>amateru.github.io</span>
+          <h1>Amateru</h1>
+        </div>
+        <nav class="fade-up delay-1">
+          <a href="#projects">Projects</a>
+          <a href="#notes">Notes</a>
+          <a href="#links">Links</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="hero-card fade-up delay-2">
+          <div class="status">GitHub User Page</div>
+          <h2>創作と実験のための、小さな司令室。</h2>
+          <p>
+            ここでは<strong>デザイン</strong>と<strong>コード</strong>の交差点にある試作を集めます。
+            心地よいUI、実験的な自動化、そしてローカルなコミュニティに向けたプロジェクト。
+          </p>
+          <p>
+            ページは順次更新中です。気になるテーマがあれば、ぜひ連絡してください。
+          </p>
+        </div>
+        <div class="hero-aside">
+          <div class="panel fade-up delay-3">
+            <h3>Now</h3>
+            <p>地域のメディア設計とAIワークフローを試作中。</p>
+            <p>テーマ: 農と文化のストーリーテリング。</p>
+          </div>
+          <div class="panel fade-up delay-4">
+            <h3>Focus</h3>
+            <div class="tags">
+              <span class="tag">Design Systems</span>
+              <span class="tag">Automation</span>
+              <span class="tag">Story Craft</span>
+              <span class="tag">Local Media</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sections" id="projects">
+        <div class="section-card fade-up delay-1">
+          <h4>Featured Projects</h4>
+          <p>GitHubで公開している実験や自動化ツールをまとめる予定です。</p>
+        </div>
+        <div class="section-card fade-up delay-2" id="notes">
+          <h4>Notes</h4>
+          <p>思考ログやリサーチのメモ。短い断片をここに残します。</p>
+        </div>
+        <div class="section-card fade-up delay-3" id="links">
+          <h4>Links</h4>
+          <div class="link-list">
+            <a href="https://github.com/amaterupc">GitHub <span>↗</span></a>
+            <a href="https://x.com/">X / Twitter <span>↗</span></a>
+            <a href="https://www.youtube.com/">YouTube <span>↗</span></a>
+          </div>
+        </div>
+        <div class="section-card fade-up delay-4" id="contact">
+          <h4>Contact</h4>
+          <p>メール、もしくはGitHubのIssueから連絡ください。</p>
+        </div>
+      </section>
+
+      <div class="footer">
+        <span>Updated: 2025</span>
+        <span>Built with HTML + CSS</span>
+      </div>
+    </div>
+  </body>
+</html>
